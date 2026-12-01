@@ -81,7 +81,7 @@ Update later: `cd /root/projetos/videoprodutos && bash deploy/deploy.sh`.
 
 ## Output
 
-`~/projetos/output/videoprodutos/<id>/` with `projeto.json`, `originais/`, `imagens/<preset>/`, `videos/`.
+`~/projetos/output/arckhe-videoprodutos/<id>/` with `projeto.json`, `originais/`, `imagens/<preset>/`, `videos/`.
 
 ## Stack
 

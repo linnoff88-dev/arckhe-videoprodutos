@@ -82,7 +82,7 @@ Actualizar después: `cd /root/projetos/videoprodutos && bash deploy/deploy.sh`.
 
 ## Salida
 
-`~/projetos/output/videoprodutos/<id>/` con `projeto.json`, `originais/`, `imagens/<preset>/`, `videos/`.
+`~/projetos/output/arckhe-videoprodutos/<id>/` con `projeto.json`, `originais/`, `imagens/<preset>/`, `videos/`.
 
 ## Stack
 

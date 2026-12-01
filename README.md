@@ -1,8 +1,8 @@
 ï»¿# videoprodutos
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
 
 
@@ -88,7 +88,7 @@ Atualizar depois: `cd /root/projetos/videoprodutos && bash deploy/deploy.sh`.
 
 ## SaêÂ­da
 
-`~/projetos/output/videoprodutos/<id>/` com `projeto.json`, `originais/`, `imagens/<preset>/`, `videos/`.
+`~/projetos/output/arckhe-videoprodutos/<id>/` com `projeto.json`, `originais/`, `imagens/<preset>/`, `videos/`.
 
 ## Stack
 
@@ -97,6 +97,6 @@ Node 20+, Express, sharp, cheerio, ffmpeg (h264_nvenc ou libx264), Python + remb
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
