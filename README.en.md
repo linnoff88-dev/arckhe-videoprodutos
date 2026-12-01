@@ -5,7 +5,7 @@
 Store folder or link → discovered products → images in style presets → automatic promotional video (16:9 and 9:16) → saved project, all through a web page with a **production queue**.
 Runs **100% locally and at no cost** (ffmpeg + sharp + rembg). LLM and AI image generation are **optional**.
 
-📖 **User guide (landing page):** https://linnoff88-dev.github.io/arckhe-/guia/en/
+📖 **User guide (landing page):** https://linnoff88-dev.github.io/arckhe-videoprodutos/guia/en/
 
 ## What it does
 
@@ -71,7 +71,7 @@ CPU background removal with rembg; libx264 rendering. HTTP Basic password protec
 
 ```bash
 ssh root@VPS
-git clone https://github.com/linnoff88-dev/videoprodutos /root/projetos/videoprodutos
+git clone https://github.com/linnoff88-dev/arckhe-videoprodutos /root/projetos/videoprodutos
 cd /root/projetos/videoprodutos && bash deploy/deploy.sh   # deps, venv, fonts, systemd
 nano .env                                                  # AGNES_API_KEY and APP_PASSWORD (model: deploy/env.vps.example)
 systemctl restart videoprodutos                            # → http://IP:3080

@@ -6,7 +6,7 @@ Carpeta o enlace de tienda → productos descubiertos → imágenes con presets 
 automático (16:9 y 9:16) → proyecto guardado, todo desde una página web con **cola de producción**.
 Funciona **100% local y sin costo** (ffmpeg + sharp + rembg). Los LLM y las imágenes con IA son **opcionales**.
 
-📖 **Guía de uso (landing):** https://linnoff88-dev.github.io/arckhe-/guia/es/
+📖 **Guía de uso (landing):** https://linnoff88-dev.github.io/arckhe-videoprodutos/guia/es/
 
 ## Qué hace
 
@@ -72,7 +72,7 @@ recorte con rembg en CPU; render libx264. Contraseña HTTP Basic al frente (`APP
 
 ```bash
 ssh root@VPS
-git clone https://github.com/linnoff88-dev/videoprodutos /root/projetos/videoprodutos
+git clone https://github.com/linnoff88-dev/arckhe-videoprodutos /root/projetos/videoprodutos
 cd /root/projetos/videoprodutos && bash deploy/deploy.sh   # deps, venv, fuentes, systemd
 nano .env                                                  # AGNES_API_KEY e APP_PASSWORD (modelo: deploy/env.vps.example)
 systemctl restart videoprodutos                            # → http://IP:3080
