@@ -1,118 +1,46 @@
-<!doctype html>
-<html lang="pt-br">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>videoprodutos</title>
-<style>
-:root{--bg:#0d0b09;--bg2:#15120e;--card:#1c1813;--line:#2b251d;--amb:#f2b03c;--amb2:#ffcf6b;--tx:#f3ede2;--mut:#a89f8f;--ok:#5ad38a;--err:#ff6b6b;--warn:#ffb454;--r:14px}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-a{color:var(--amb)}h1,h2,h3{margin:0 0 .5rem;font-weight:800;letter-spacing:-.01em}h2{font-size:1.25rem}h3{font-size:1rem}
-header{position:sticky;top:0;z-index:5;background:rgba(13,11,9,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-header .wrap{display:flex;align-items:center;gap:18px;height:58px}
-.logo{font-weight:900;font-size:1.05rem;letter-spacing:.02em}.logo b{color:var(--amb)}
-nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}nav button{background:none;border:0;color:var(--mut);padding:8px 12px;border-radius:9px;cursor:pointer;font-weight:600}nav button.on{background:var(--card);color:var(--amb)}
-main{padding:22px 0 60px}section{display:none}section.on{display:block}
-.grid{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}@media(max-width:800px){.g2,.g3{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
-label{display:block;font-size:.8rem;color:var(--mut);margin:10px 0 4px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-input,select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:10px 12px;font:inherit}textarea{min-height:110px;font-family:ui-monospace,monospace;font-size:.85rem}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--amb);outline-offset:0;border-color:transparent}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row>.fix{flex:0 0 auto}
-button.b{background:var(--amb);color:#1a1207;border:0;border-radius:10px;padding:11px 18px;font-weight:800;cursor:pointer;font:inherit;font-weight:800}button.b:hover{background:var(--amb2)}button.b.sec{background:var(--bg2);color:var(--tx);border:1px solid var(--line)}button.b.sm{padding:6px 10px;font-size:.8rem}button.b.danger{background:#3a1d1d;color:var(--err);border:1px solid #5a2a2a}
-.hint{color:var(--mut);font-size:.82rem}.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:700;background:var(--bg2);border:1px solid var(--line);color:var(--mut)}
-.pill:empty{display:none}.pill.ok{color:var(--ok);border-color:#254a34}.pill.err{color:var(--err);border-color:#5a2a2a}.pill.run{color:var(--amb);border-color:#5a4520}.pill.warn{color:var(--warn)}
-.chk{display:flex;gap:14px;flex-wrap:wrap}.chk label{display:flex;align-items:center;gap:6px;text-transform:none;font-size:.9rem;color:var(--tx);margin:0}.chk input{width:auto}
-.job{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px 0;border-top:1px solid var(--line)}.job:first-child{border-top:0}
-.bar{height:6px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--amb),var(--amb2));transition:width .4s}
-.log{font-family:ui-monospace,monospace;font-size:.75rem;color:var(--mut);white-space:pre-wrap;max-height:130px;overflow:auto;background:var(--bg2);border-radius:8px;padding:8px;margin-top:6px}
-.proj{cursor:pointer;overflow:hidden;padding:0}.proj img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--bg2)}.proj .p{padding:12px 14px}
-.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.thumbs figure{margin:0}.thumbs img{width:100%;border-radius:8px;display:block;background:#000}.thumbs figcaption{font-size:.72rem;color:var(--mut);margin-top:3px}
-video{width:100%;border-radius:10px;background:#000;max-height:520px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;z-index:10;overflow:auto;padding:30px 16px}.modal.on{display:block}.modal .card{max-width:1100px;margin:0 auto}
-.stat{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tabs button{background:var(--bg2);border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:.85rem}.tabs button.on{color:var(--amb);border-color:var(--amb)}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--amb);padding:10px 16px;border-radius:10px;display:none;z-index:20}
-.fs{max-height:220px;overflow:auto;background:var(--bg2);border-radius:8px;padding:6px;font-size:.85rem}.fs div{padding:4px 8px;cursor:pointer;border-radius:6px}.fs div:hover{background:var(--card)}
-kbd{background:var(--bg2);border:1px solid var(--line);padding:1px 6px;border-radius:5px;font-size:.8rem}
-</style>
-</head>
-<body>
-<header><div class="wrap"><div class="logo">🎬 video<b>produtos</b></div>
-<nav><button data-s="nova" class="on">Nova tarefa</button><button data-s="fila">Fila <span id="nfila" class="pill"></span></button><button data-s="projetos">Projetos</button><button data-s="config">Configurações</button><button data-s="ajuda">Ajuda</button></nav></div></header>
-<main class="wrap">
-
-<section id="s-nova" class="on">
-  <div class="grid g2">
-    <div class="card">
-      <h2>Fonte dos produtos</h2>
-      <p class="hint">Uma <b>pasta</b> (cada subpasta = um produto com fotos + <code>produto.json/md</code> opcional; ou fotos soltas = um produto por foto) ou a <b>URL</b> de uma loja/página (Shopify, WooCommerce, JSON-LD, OpenGraph ou imagens da página).</p>
-      <label>Pasta ou URL</label>
-      <div class="row"><input id="src" placeholder="/home/eu/produtos  ou  https://loja.com.br"><button class="b sec fix" id="browse">📁 Procurar</button></div>
-      <div id="fsbox" class="fs" style="display:none;margin-top:8px"></div>
-      <div class="row">
-        <div><label>Preset de imagem</label><select id="preset"></select><div class="hint" id="presetDesc"></div></div>
-        <div><label>Estilo do vídeo</label><select id="style"></select><div class="hint" id="styleDesc"></div></div>
-      </div>
-      <label>Presets extras (gera imagens também nestes)</label>
-      <div class="chk" id="extras"></div>
-      <label>Formatos de vídeo</label>
-      <div class="chk"><label><input type="checkbox" id="fw" checked> 16:9 (YouTube)</label><label><input type="checkbox" id="ft" checked> 9:16 (Reels/TikTok)</label><label><input type="checkbox" id="novideo"> só imagens (sem vídeo)</label></div>
-      <div class="row"><div><label>Marca / assinatura</label><input id="brand" placeholder="ex.: MINHA LOJA"></div><div><label>Máx. de produtos</label><input id="max" type="number" min="1" placeholder="todos"></div></div>
-      <div style="margin-top:16px" class="row"><button class="b" id="add">➕ Adicionar à fila</button></div>
-    </div>
-    <div class="card">
-      <h2>Lote (várias tarefas)</h2>
-      <p class="hint">Uma fonte por linha. Campos opcionais separados por <kbd>|</kbd>: preset, estilo, formato (<code>16:9</code>, <code>9:16</code>, <code>ambos</code>), <code>max=N</code>, <code>marca=Nome</code>, <code>sem-video</code>. Linhas com <kbd>#</kbd> sêo ignoradas.</p>
-      <textarea id="batch" placeholder="/home/eu/produtos/cafes | quente-vintage | natural
+<!doctype html> <html lang="pt-br"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>videoprodutos</title> <style>:root{--bg:#0d0b09;--bg2:#15120e;--card:#1c1813;--line:#2b251d;--amb:#f2b03c;--amb2:#ffcf6b;--tx:#f3ede2;--mut:#a89f8f;--ok:#5ad38a;--err:#ff6b6b;--warn:#ffb454;--r:14px}*{box-sizing:border-box}body,html{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}a{color:var(--amb)}h1,h2,h3{margin:0 0 .5rem;font-weight:800;letter-spacing:-.01em}h2{font-size:1.25rem}h3{font-size:1rem}header{position:sticky;top:0;z-index:5;background:rgba(13,11,9,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.wrap{max-width:1180px;margin:0 auto;padding:0 20px}header .wrap{display:flex;align-items:center;gap:18px;height:58px}.logo{font-weight:900;font-size:1.05rem;letter-spacing:.02em}.logo b{color:var(--amb)}nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}nav button{background:0 0;border:0;color:var(--mut);padding:8px 12px;border-radius:9px;cursor:pointer;font-weight:600}nav button.on{background:var(--card);color:var(--amb)}main{padding:22px 0 60px}section{display:none}section.on{display:block}.grid{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}@media(max-width:800px){.g2,.g3{grid-template-columns:1fr}}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}label{display:block;font-size:.8rem;color:var(--mut);margin:10px 0 4px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}input,select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:10px 12px;font:inherit}textarea{min-height:110px;font-family:ui-monospace,monospace;font-size:.85rem}input:focus,select:focus,textarea:focus{outline:2px solid var(--amb);outline-offset:0;border-color:transparent}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row>.fix{flex:0 0 auto}button.b{background:var(--amb);color:#1a1207;border:0;border-radius:10px;padding:11px 18px;font-weight:800;cursor:pointer;font:inherit;font-weight:800}button.b:hover{background:var(--amb2)}button.b.sec{background:var(--bg2);color:var(--tx);border:1px solid var(--line)}button.b.sm{padding:6px 10px;font-size:.8rem}button.b.danger{background:#3a1d1d;color:var(--err);border:1px solid #5a2a2a}.hint{color:var(--mut);font-size:.82rem}.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:700;background:var(--bg2);border:1px solid var(--line);color:var(--mut)}.pill:empty{display:none}.pill.ok{color:var(--ok);border-color:#254a34}.pill.err{color:var(--err);border-color:#5a2a2a}.pill.run{color:var(--amb);border-color:#5a4520}.pill.warn{color:var(--warn)}.chk{display:flex;gap:14px;flex-wrap:wrap}.chk label{display:flex;align-items:center;gap:6px;text-transform:none;font-size:.9rem;color:var(--tx);margin:0}.chk input{width:auto}.job{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px 0;border-top:1px solid var(--line)}.job:first-child{border-top:0}.bar{height:6px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--amb),var(--amb2));transition:width .4s}.log{font-family:ui-monospace,monospace;font-size:.75rem;color:var(--mut);white-space:pre-wrap;max-height:130px;overflow:auto;background:var(--bg2);border-radius:8px;padding:8px;margin-top:6px}.proj{cursor:pointer;overflow:hidden;padding:0}.proj img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--bg2)}.proj .p{padding:12px 14px}.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.thumbs figure{margin:0}.thumbs img{width:100%;border-radius:8px;display:block;background:#000}.thumbs figcaption{font-size:.72rem;color:var(--mut);margin-top:3px}video{width:100%;border-radius:10px;background:#000;max-height:520px}.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;z-index:10;overflow:auto;padding:30px 16px}.modal.on{display:block}.modal .card{max-width:1100px;margin:0 auto}.stat{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tabs button{background:var(--bg2);border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:.85rem}.tabs button.on{color:var(--amb);border-color:var(--amb)}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--amb);padding:10px 16px;border-radius:10px;display:none;z-index:20}.fs{max-height:220px;overflow:auto;background:var(--bg2);border-radius:8px;padding:6px;font-size:.85rem}.fs div{padding:4px 8px;cursor:pointer;border-radius:6px}.fs div:hover{background:var(--card)}kbd{background:var(--bg2);border:1px solid var(--line);padding:1px 6px;border-radius:5px;font-size:.8rem}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <header><div class="wrap"><div class="logo">🎬 video<b>produtos</b></div> <nav><button data-s="nova" class="on">Nova tarefa</button><button data-s="fila">Fila <span id="nfila" class="pill"></span></button><button data-s="projetos">Projetos</button><button data-s="config">Configurações</button><button data-s="ajuda">Ajuda</button></nav></div></header> <main class="wrap"> <section id="s-nova" class="on"> <div class="grid g2"> <div class="card"> <h2>Fonte dos produtos</h2> <p class="hint">Uma <b>pasta</b> (cada subpasta = um produto com fotos + <code>produto.json/md</code> opcional; ou fotos soltas = um produto por foto) ou a <b>URL</b> de uma loja/página (Shopify, WooCommerce, JSON-LD, OpenGraph ou imagens da página).</p> <label>Pasta ou URL</label> <div class="row"><input id="src" placeholder="/home/eu/produtos  ou  https://loja.com.br"><button class="b sec fix" id="browse">📁 Procurar</button></div> <div id="fsbox" class="fs" style="display:none;margin-top:8px"></div> <div class="row"> <div><label>Preset de imagem</label><select id="preset"></select><div class="hint" id="presetDesc"></div></div> <div><label>Estilo do vídeo</label><select id="style"></select><div class="hint" id="styleDesc"></div></div> </div> <label>Presets extras (gera imagens também nestes)</label> <div class="chk" id="extras"></div> <label>Formatos de vídeo</label> <div class="chk"><label><input type="checkbox" id="fw" checked="checked"> 16:9 (YouTube)</label><label><input type="checkbox" id="ft" checked="checked"> 9:16 (Reels/TikTok)</label><label><input type="checkbox" id="novideo"> só imagens (sem vídeo)</label></div> <div class="row"><div><label>Marca / assinatura</label><input id="brand" placeholder="ex.: MINHA LOJA"></div><div><label>Máx. de produtos</label><input id="max" type="number" min="1" placeholder="todos"></div></div> <div style="margin-top:16px" class="row"><button class="b" id="add">➕ Adicionar à fila</button></div> </div> <div class="card"> <h2>Lote (várias tarefas)</h2> <p class="hint">Uma fonte por linha. Campos opcionais separados por <kbd>|</kbd>: preset, estilo, formato (<code>16:9</code>, <code>9:16</code>, <code>ambos</code>), <code>max=N</code>, <code>marca=Nome</code>, <code>sem-video</code>. Linhas com <kbd>#</kbd> são ignoradas.</p> <textarea id="batch" placeholder="/home/eu/produtos/cafes | quente-vintage | natural
 https://minhaloja.com.br | auto | promo | 9:16 | max=5
-/home/eu/produtos/fones | dark-premium | tech | ambos | marca=SOUNDX"></textarea>
-      <div style="margin-top:12px" class="row"><button class="b" id="addBatch">➕ Enfileirar lote</button></div>
-      <h3 style="margin-top:22px">Serviços</h3>
-      <div class="stat" id="health"><span class="pill">verificando…</span></div>
-      <p class="hint">Tudo roda local e sem custo. LLM e imagem por IA sêo opcionais — veja Configurações.</p>
-    </div>
-  </div>
-</section>
-
-<section id="s-fila"><div class="card"><div class="row"><h2 style="margin:0">Fila de produçêo</h2><span class="fix"><button class="b sec sm" id="clear">Limpar concluídos</button></span></div><div id="jobs"></div></div></section>
-
-<section id="s-projetos"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Projetos gerados</h2><span class="hint fix" id="outdir"></span></div><div class="grid g3" id="projects"></div></section>
-
-<section id="s-config"><div class="card"><h2>Configurações</h2><p class="hint">Salvas em <code>.env</code> na pasta do projeto (chaves ficam só no seu disco). Defaults = tudo local e grátis. Deixe em branco para voltar ao padrêo.</p><form id="cfgForm"></form><div class="row" style="margin-top:14px"><button class="b" id="saveCfg">💾 Salvar</button></div></div></section>
-
-<section id="s-ajuda"><div class="card">
-<h2>Como funciona</h2>
-<ol>
-<li><b>Busca</b> os produtos na pasta ou na URL (baixa fotos, nome, descriçêo e preço quando existem).</li>
-<li><b>Classifica</b> o produto (tecnologia, moda, alimento, casa…) e escreve o copy (título, 3 benefícios, CTA) — com LLM local (Ollama) ou por template.</li>
-<li><b>Imagens</b>: recorta o fundo (rembg local) e recompõe no preset escolhido — ou automático pela categoria — em 1:1, 16:9 e 9:16, versões limpa e com texto/preço.</li>
-<li><b>Vídeo</b>: intro → benefícios → oferta/CTA, com zoom, transições, grade de cor por estilo, música CC0 (Freesound via ARCKHÉvox) e narraçêo opcional. Sai 16:9 e 9:16 + um catálogo com todos os produtos.</li>
-<li>Tudo é salvo em <code>&lt;saída&gt;/&lt;projeto&gt;/</code> com <code>projeto.json</code>.</li>
-</ol>
-<h3>Formato da pasta</h3>
-<pre>produtos/
+/home/eu/produtos/fones | dark-premium | tech | ambos | marca=SOUNDX"></textarea> <div style="margin-top:12px" class="row"><button class="b" id="addBatch">➕ Enfileirar lote</button></div> <h3 style="margin-top:22px">Serviços</h3> <div class="stat" id="health"><span class="pill">verificando…</span></div> <p class="hint">Tudo roda local e sem custo. LLM e imagem por IA são opcionais — veja Configurações.</p> </div> </div> </section> <section id="s-fila"><div class="card"><div class="row"><h2 style="margin:0">Fila de produção</h2><span class="fix"><button class="b sec sm" id="clear">Limpar concluídos</button></span></div><div id="jobs"></div></div></section> <section id="s-projetos"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Projetos gerados</h2><span class="hint fix" id="outdir"></span></div><div class="grid g3" id="projects"></div></section> <section id="s-config"><div class="card"><h2>Configurações</h2><p class="hint">Salvas em <code>.env</code> na pasta do projeto (chaves ficam só no seu disco). Defaults = tudo local e grátis. Deixe em branco para voltar ao padrão.</p><form id="cfgForm"></form><div class="row" style="margin-top:14px"><button class="b" id="saveCfg">💾 Salvar</button></div></div></section> <section id="s-ajuda"><div class="card"> <h2>Como funciona</h2> <ol> <li><b>Busca</b> os produtos na pasta ou na URL (baixa fotos, nome, descrição e preço quando existem).</li> <li><b>Classifica</b> o produto (tecnologia, moda, alimento, casa…) e escreve o copy (título, 3 benefícios, CTA) — com LLM local (Ollama) ou por template.</li> <li><b>Imagens</b>: recorta o fundo (rembg local) e recompõe no preset escolhido — ou automático pela categoria — em 1:1, 16:9 e 9:16, versões limpa e com texto/preço.</li> <li><b>Vídeo</b>: intro → benefícios → oferta/CTA, com zoom, transições, grade de cor por estilo, música CC0 (Freesound via ARCKHÉvox) e narração opcional. Sai 16:9 e 9:16 + um catálogo com todos os produtos.</li> <li>Tudo é salvo em <code>&lt;saída&gt;/&lt;projeto&gt;/</code> com <code>projeto.json</code>.</li> </ol> <h3>Formato da pasta</h3> <pre>produtos/
   fone-x1/            ← um produto
     1.jpg 2.jpg
     produto.json      ← {"name":"Fone X1","price":"R$ 199","desc":"...","category":"tecnologia"}
   caneca-azul/
     foto.png
-    produto.md        ← 1ª linha = nome, resto = descriçêo
-  camiseta.jpg        ← fotos soltas: um produto cada</pre>
-<h3>CLI</h3>
-<pre>node cli.js ~/produtos --preset dark-premium --estilo tech
+    produto.md        ← 1ª linha = nome, resto = descrição
+  camiseta.jpg        ← fotos soltas: um produto cada</pre> <h3>CLI</h3> <pre>node cli.js ~/produtos --preset dark-premium --estilo tech
 node cli.js https://loja.com.br --max 5 --formato 9:16
-node cli.js --lote lista.txt</pre>
-</div></section>
-</main>
-
-<div class="modal" id="modal"><div class="card"><div class="row"><h2 id="mTitle" style="margin:0"></h2><span class="fix"><button class="b sec sm" id="mDel">🗑 Apagar</button> <button class="b sec sm" id="mClose">✕ Fechar</button></span></div><div id="mBody"></div></div></div>
-<div class="toast" id="toast"></div>
-
-<script>
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+node cli.js --lote lista.txt</pre> </div></section> </main> <div class="modal" id="modal"><div class="card"><div class="row"><h2 id="mTitle" style="margin:0"></h2><span class="fix"><button class="b sec sm" id="mDel">🗑 Apagar</button> <button class="b sec sm" id="mClose">✕ Fechar</button></span></div><div id="mBody"></div></div></div> <div class="toast" id="toast"></div> <script> const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const api=(u,o)=>fetch(u,o?{headers:{'content-type':'application/json'},...o,body:o.body?JSON.stringify(o.body):undefined}:undefined).then(r=>r.json());
 const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)};
 let META={};
@@ -153,22 +81,60 @@ async function act(id,a){if(a==='delete'){await fetch('/api/queue/'+id,{method:'
 
 async function loadProjects(){const ps=await api('/api/projects');$('#projects').innerHTML=ps.length?ps.map(p=>`<div class="card proj" onclick="openProject('${p.id}')"><img src="${p.thumb||''}" alt=""><div class="p"><b>${p.name}</b><div class="hint">${p.products} produto(s) · ${new Date(p.createdAt).toLocaleString('pt-BR')}</div></div></div>`).join(''):'<p class="hint">Nenhum projeto ainda.</p>';}
 let cur=null;
-async function openProject(id){const m=await api('/api/projects/'+id);if(m.error)return toast('Projeto ainda nêo salvo');cur=id;$('#mTitle').textContent=m.name;
+async function openProject(id){const m=await api('/api/projects/'+id);if(m.error)return toast('Projeto ainda não salvo');cur=id;$('#mTitle').textContent=m.name;
   const fmtName={square:'1:1',wide:'16:9',tall:'9:16'};
   $('#mBody').innerHTML=`<div class="hint">${m.source} · ${m.dir}</div>`+(m.compilation&&Object.keys(m.compilation).length?`<h3 style="margin-top:14px">Catálogo (todos os produtos)</h3><div class="grid g2">${Object.entries(m.compilation).map(([f,u])=>`<div><video controls preload="metadata" src="${u}"></video><div class="hint">${fmtName[f]} · <a href="${u}" download>baixar</a></div></div>`).join('')}</div>`:'')+
   m.products.map(p=>`<div style="margin-top:22px;border-top:1px solid var(--line);padding-top:14px"><h3>${p.name} <span class="pill">${p.category}</span> <span class="pill">${p.preset}</span> <span class="pill">${p.style}</span>${p.price?` <span class="pill ok">${p.price}</span>`:''}</h3>
     <div class="hint">“${p.copy.headline}” — ${p.copy.tagline} · ${p.copy.benefits.join(' · ')} · CTA: ${p.copy.cta}${p.copy.llm?' · ✨ LLM':' · template'}</div>
-    ${p.video?`<div class="grid g2" style="margin-top:10px">${Object.entries(p.video.formats).map(([f,v])=>`<div><video controls preload="metadata" poster="${v.poster}" src="${v.file}"></video><div class="hint">${fmtName[f]} · ${v.seconds}s · <a href="${v.file}" download>baixar</a></div></div>`).join('')}</div><div class="hint">música: ${p.video.music?.name||'—'}${p.video.music?.author?' ('+p.video.music.author+', CC0)':''} · narraçêo: ${p.video.voice?'sim':'nêo'} · motor: ${p.video.engine||'ffmpeg'} · encoder: ${p.video.encoder}</div>`:''}
+    ${p.video?`<div class="grid g2" style="margin-top:10px">${Object.entries(p.video.formats).map(([f,v])=>`<div><video controls preload="metadata" poster="${v.poster}" src="${v.file}"></video><div class="hint">${fmtName[f]} · ${v.seconds}s · <a href="${v.file}" download>baixar</a></div></div>`).join('')}</div><div class="hint">música: ${p.video.music?.name||'—'}${p.video.music?.author?' ('+p.video.music.author+', CC0)':''} · narração: ${p.video.voice?'sim':'não'} · motor: ${p.video.engine||'ffmpeg'} · encoder: ${p.video.encoder}</div>`:''}
     ${Object.entries(p.images).map(([pr,im])=>`<div style="margin-top:10px"><b class="hint">Imagens — ${META.presets[pr]?.label||pr}</b><div class="thumbs" style="margin-top:6px">${['square','wide','tall'].map(f=>`<figure><a href="${im.post[f]}" target="_blank"><img src="${im.post[f]}"></a><figcaption>${fmtName[f]} com texto</figcaption></figure><figure><a href="${im.clean[f]}" target="_blank"><img src="${im.clean[f]}"></a><figcaption>${fmtName[f]} limpa</figcaption></figure>`).join('')}</div></div>`).join('')}
     <div style="margin-top:8px"><b class="hint">Originais</b><div class="thumbs" style="margin-top:6px">${p.originals.map(o=>`<figure><img src="${o}"></figure>`).join('')}</div></div></div>`).join('');
   $('#modal').classList.add('on');}
 $('#mClose').onclick=()=>$('#modal').classList.remove('on');
 $('#mDel').onclick=async()=>{if(!confirm('Apagar este projeto do disco?'))return;await fetch('/api/projects/'+cur,{method:'DELETE'});$('#modal').classList.remove('on');loadProjects();loadQueue();};
 
-async function loadConfig(){const {schema,values}=await api('/api/config');const groups={geral:'Geral',llm:'LLM (copy e classificaçêo) — opcional',img:'Imagem por IA (cenários) — opcional',video:'Vídeo por IA (clipes de câmera) — opcional',audio:'Áudio',render:'Render'};
+async function loadConfig(){const {schema,values}=await api('/api/config');const groups={geral:'Geral',llm:'LLM (copy e classificação) — opcional',img:'Imagem por IA (cenários) — opcional',video:'Vídeo por IA (clipes de câmera) — opcional',audio:'Áudio',render:'Render'};
   $('#cfgForm').innerHTML=Object.entries(groups).map(([g,t])=>`<h3 style="margin-top:18px">${t}</h3><div class="grid g2">${schema.filter(s=>s.group===g).map(s=>`<div><label>${s.label}</label>${s.type==='select'?`<select name="${s.key}">${s.options.map(o=>`<option ${values[s.key]===o?'selected':''}>${o}</option>`).join('')}</select>`:`<input name="${s.key}" type="${s.type==='password'?'password':'text'}" value="${(values[s.key]||'').replace(/"/g,'&quot;')}" placeholder="${(s.def||'').replace(/"/g,'&quot;')}">`}${s.help?`<div class="hint">${s.help}</div>`:''}</div>`).join('')}</div>`).join('');}
 $('#saveCfg').onclick=async()=>{const body={};new FormData($('#cfgForm')).forEach((v,k)=>body[k]=v);await api('/api/config',{method:'POST',body});toast('Configurações salvas');health();};
-init();
-</script>
-</body>
-</html>
+init(); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

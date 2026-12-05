@@ -18,7 +18,7 @@ Funciona **100% local y sin costo** (ffmpeg + sharp + rembg). Los LLM y las imá
    (estudio blanco, dark premium, vibrante, minimalista, cálido/vintage, neón, natural, original, escenario por IA),
    en 1:1, 16:9 y 9:16, versión limpia y versión con título/precio.
 4. **Video**: intro → beneficios → oferta/CTA, con zoom/pan, transiciones, corrección de color por estilo
-   (dinámico, elegante, tech, natural, promoción, cARCKHÉtográfico), música CC0 de Freesound (vía ARCKHÉvox)
+   (dinámico, elegante, tech, natural, promoción, cinematográfico), música CC0 de Freesound (vía ARCKHÉvox)
    o pista sintética, narración TTS opcional. Genera 16:9 + 9:16 + un catálogo con todos los productos.
 5. **Cola** persistente (`data/queue.json`): varias tareas en serie, por formulario, lote de líneas o CLI.
 

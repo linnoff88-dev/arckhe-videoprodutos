@@ -17,7 +17,7 @@ Runs **100% locally and at no cost** (ffmpeg + sharp + rembg). LLM and AI image 
    (white studio, premium dark, vibrant, minimal, warm/vintage, neon, natural, original, AI-generated setting),
    in 1:1, 16:9, and 9:16, with a clean version and a version with title/price.
 4. **Video**: intro → benefits → offer/CTA, with zoom/pan, transitions, color grading by style
-   (dynamic, elegant, tech, natural, promotion, cARCKHÉtic), CC0 music from Freesound (via ARCKHÉvox)
+   (dynamic, elegant, tech, natural, promotion, cinematic), CC0 music from Freesound (via ARCKHÉvox)
    or a synthetic soundtrack, optional TTS narration. Outputs 16:9 + 9:16 + a catalog with all products.
 5. **Queue** persists (`data/queue.json`): multiple tasks in a series, submitted through a form, a batch of lines, or the CLI.
 
