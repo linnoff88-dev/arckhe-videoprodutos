@@ -1,4 +1,4 @@
-[![arckhe-videoprodutos — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-videoprodutos/)
+[![arckhe-videoprodutos — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-videoprodutos/guia/)
 
 # videoprodutos
 
